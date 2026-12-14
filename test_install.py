@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory() as tmp:
     run(menu='1 2 3 4 5 6 7 8 9 10\n')
     assert len(list(home.rglob('SKILL.md')))==8
     with zipfile.ZipFile(home/(root.name+'.zip')) as z:
-        assert len(z.namelist())==5 and z.testzip() is None
+        assert len(z.namelist())==6 and root.name+'/scripts/rekordbox.py' in z.namelist() and z.testzip() is None
         for f in z.namelist():assert z.read(f)==(root.parent/f).read_bytes()
     run('claude-code',ok=False)
     run('claude-code','gemini','antigravity','codex','--project','test')
